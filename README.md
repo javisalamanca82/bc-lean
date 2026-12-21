@@ -1,2 +1,63 @@
 # bc-lean
-Lean Claude Code plugin for Business Central AL development: code as the source of truth, minimal ceremony
+
+Lean Claude Code plugin for Business Central AL development. It does the same jobs as
+`al-dev` + `al-dev-mews` from [bc-claude-configs](https://github.com/javisalamanca82/bc-claude-configs)
+with as little process as possible.
+
+## Principles
+- **The code is the source of truth.** No requirement, plan or spec files to keep in sync.
+- **Build, don't argue on paper.** When the design is genuinely open, build 2–3 thin prototypes
+  and pick one; otherwise just build.
+- **One session does the work.** Subagents only for parallel prototypes or a second-opinion
+  review of large or risky changes.
+- **Rules say what is right, not how to work.** One short AL rules file; project facts stay in
+  each repo's own `CLAUDE.md`.
+- **One hard gate:** nothing leaves the machine (push, PR, GitHub comment, Jira, Slack) without an
+  explicit go-ahead, enforced by a hook.
+
+## Skills
+| Skill | What |
+|---|---|
+| `/bc-lean:ticket` | Ticket → working, compiled, tested change |
+| `/bc-lean:fix` | Bug → regression test → fix |
+| `/bc-lean:review` | Own branch or a colleague's PR, every finding verified |
+| `/bc-lean:ship` | Ready checks, short PR description, push + PR after go-ahead |
+| `/bc-lean:compile`, `test`, `symbols` | Compile, run container tests, fill `.alpackages` |
+
+One agent: `al-reviewer`, a read-only second opinion that `review` starts only for large or
+risky changes. It gets the diff, never the session's reasoning.
+
+Other files: `plugin/rules/al.md` (the AL quality bar), `plugin/hooks/` (compile at turn end,
+outbound gate), `plugin/.mcp.json` (BC Observatory, bc-code-atlas, al-mcp-server).
+
+## Running next to al-dev
+Both plugins can be enabled at the same time, and neither references the other:
+- **No shared files.** bc-lean carries its own copies of the compile hook and symbols script.
+- **No session-start context.** bc-lean injects nothing until one of its skills is invoked; while
+  a bc-lean workflow skill runs, its way of working overrides other AL workflow guidance.
+  Outside its skills, al-dev's routing applies as before.
+- **Namespaced skills.** Some names match al-dev's (`fix`, `compile`); plugin skills are always
+  called with their prefix (`/bc-lean:fix` vs `/al-dev:fix`), so there is no clash.
+- **One compile per turn.** Both plugins ship the same compile hook; it takes an exclusive
+  per-session lock, so whichever starts first compiles and the other exits.
+- Known overlap: the three MCP servers start twice (once per plugin) and their tools appear under
+  both plugin names. Harmless, just extra processes.
+- The outbound gate applies to the whole session, also when al-dev is driving.
+
+## What it replaces
+| al-dev / al-dev-mews | bc-lean |
+|---|---|
+| interview, plan, scaffold, develop, test, verify-tests, document, autopilot, init-context | `ticket` |
+| fix | `fix` |
+| al-review, pre-review, pr-review, review-checklists | `review` |
+| open-pr | `ship` |
+| compile, run-tests, al-symbols | `compile`, `test`, `symbols` |
+| rules (7 + 3 files), context digests | `rules/al.md` + the repo's `CLAUDE.md` |
+
+Not covered on purpose: releases, reviewer assignment, telemetry (separate team plugins).
+
+## Install
+```
+/plugin marketplace add javisalamanca82/bc-lean
+/plugin install bc-lean@bc-lean
+```

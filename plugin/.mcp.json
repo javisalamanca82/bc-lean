@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "bc-observatory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "bc-observatory@latest"],
+      "env": {}
+    },
+    "bc-code-atlas": {
+      "type": "http",
+      "url": "https://bc-code-atlas.stefanmaron.dev/mcp"
+    },
+    "al-mcp-server": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["al-mcp-server"],
+      "env": {}
+    }
+  }
+}

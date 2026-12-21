@@ -1,0 +1,14 @@
+{
+  "name": "bc-lean",
+  "owner": {
+    "name": "Javier Salamanca Quevedo",
+    "url": "https://github.com/javisalamanca82/bc-lean"
+  },
+  "plugins": [
+    {
+      "name": "bc-lean",
+      "source": "./plugin",
+      "description": "Lean Business Central AL development: the code is the source of truth, no spec files, few gates. Ticket to PR, bug fixes, PR review, compile and test mechanics."
+    }
+  ]
+}
