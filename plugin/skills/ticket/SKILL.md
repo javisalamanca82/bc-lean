@@ -1,6 +1,6 @@
 ---
 name: ticket
-description: Take a ticket (e.g. BCD-123) or a plain request to a working, compiled, tested AL change on a branch - no plan or spec files. Use for "do BCD-123", "implement this ticket", "build this feature".
+description: Take a ticket (e.g. BCD-123) or a plain request to a working, compiled, tested AL change on a branch - reads the ticket and its refinement meetings, says back what it understood and waits for confirmation, then builds; no plan or spec files. Use for "do BCD-123", "implement this ticket", "build this feature".
 ---
 
 # /ticket — ticket to working change
@@ -13,13 +13,13 @@ The code is the source of truth. No requirement, plan or scenario files: what wa
 in the code, the tests and, at the end, the PR description.
 
 ## 1. Understand (minutes, not hours)
-- Read the ticket: description, acceptance criteria, comments. Refinement notes if the project
-  has a skill for them. Acceptance criteria win over everything else.
+- Read the ticket: description, acceptance criteria, all comments.
+- Read what the meetings said: run `/bc-lean:refinement` for the ticket (Jira refinement notes,
+  the refinement recording, workshop transcripts, the sizing Slack channel). Precedence:
+  acceptance criteria > ticket text and Jira refinement notes > transcript > Slack.
 - Read the code it touches. Read the repo's `CLAUDE.md` and `${CLAUDE_SKILL_DIR}/../../rules/al.md`.
 - Use the rules' *Evidence sources* where the ticket depends on them: standard-BC behaviour,
   real data shapes (existing values, statuses, volumes), telemetry for anything that fails today.
-- Ask the user only what blocks you (a contradiction, a missing business rule). Everything else:
-  pick the sensible default and say which in the final summary.
 
 ## 1b. Trace every path into the code you'll change
 Before deciding on a fix, list every way execution reaches the procedures you plan to change:
@@ -29,6 +29,20 @@ re-run) triggers. For each path, write one line: how it gets there and what the 
 does on it. A ticket's technical note describes the path someone saw, not necessarily all of them.
 If a path changes the design, prefer the fix that is correct on every path. Keep this list in the
 final summary (not in a file).
+
+## 1c. Say back what you understood — then STOP
+Before any branch or code, show the user (in chat, ~8–12 lines, no file):
+- **What changes for the user**, in business terms (who does what, what they'll see).
+- **In scope / out of scope**, including anything refinement cut, split or deferred.
+- **Approach** in 1–3 lines, and where it differs from the ticket's technical note and why
+  (paths from 1b).
+- **Conflicts between sources** (ticket vs. AC vs. meeting vs. code), each with both sides and
+  which one you'll follow.
+- **Defaults you'd choose** and **open questions**.
+
+**Wait for the user** to confirm or correct it. Apply their corrections and show the changed lines
+again if the scope or approach moved. Only build once they confirm. This is the one stop before
+building; after it, ask only when something new blocks you.
 
 ## 2. Branch
 Create the branch the project's convention names (e.g. `feature/BCD-123-short-slug` off `main`),
@@ -57,5 +71,6 @@ the correctness walk, the project's review checklist if it has one (e.g. `.moxly
 Fix what you find. Don't spawn a reviewer army.
 
 ## 6. Hand back
-A short summary: what changed and why, the paths traced in 1b and how each is handled, defaults you chose, what is tested and whether it ran,
+A short summary: what changed and why, the paths traced in 1b and how each is handled, anything
+that changed from the understanding confirmed in 1c and why, defaults you chose, what is tested and whether it ran,
 anything left for UAT. Offer `/bc-lean:ship`. Do not commit or push unless asked.
