@@ -5,7 +5,8 @@ Lean Claude Code plugin for Business Central AL development. It does the same jo
 with as little process as possible.
 
 ## Principles
-- **The code is the source of truth.** No requirement, plan or spec files to keep in sync.
+- **The code is the source of truth.** No requirement, plan or spec files to keep in sync. What was
+  built and why is recorded once, at the end, from the final code.
 - **Build, don't argue on paper.** When the design is genuinely open, build 2–3 thin prototypes
   and pick one; otherwise just build.
 - **One session does the work.** Subagents only for parallel prototypes or a second-opinion
@@ -30,7 +31,7 @@ Check every change to this plugin against these:
 | `/bc-lean:ticket` | Ticket + refinement meetings → "here is what I understood" (you confirm) → working, compiled, tested change |
 | `/bc-lean:fix` | Bug → regression test → fix |
 | `/bc-lean:review` | Own branch or a colleague's PR, every finding verified |
-| `/bc-lean:ship` | Ready checks, short PR description, push + PR after go-ahead |
+| `/bc-lean:ship` | Ready checks, one-page as-built record, short PR description, push + PR after go-ahead |
 | `/bc-lean:respond` | Review comments on your PR: verify each, fix, draft replies; push once, reply and resolve after OK |
 | `/bc-lean:docs` | Confluence page with BC screenshots and diagrams, identifiers checked, published after OK |
 | `/bc-lean:compile`, `test`, `symbols` | Compile, run container tests, fill `.alpackages` |
@@ -63,7 +64,7 @@ Both plugins can be enabled at the same time, and neither references the other:
 | interview, plan, scaffold, develop, test, verify-tests, document, autopilot, init-context | `ticket` |
 | fix | `fix` |
 | al-review, pre-review, pr-review, review-checklists | `review` |
-| open-pr | `ship` |
+| open-pr, document (ticket spec) | `ship` |
 | document (Confluence mode); PR-comment handling (was manual) | `docs`; `respond` |
 | refinement-notes (al-dev-mews) | `refinement` |
 | compile, run-tests, al-symbols, bc-source | `compile`, `test`, `symbols`, `source` |

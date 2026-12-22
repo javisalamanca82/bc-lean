@@ -28,7 +28,9 @@ it depends on, check standard-BC claims (see *Evidence sources* in
 ## 3. Fix all agreed points in one pass
 - Smallest correct change per point. If a point is really a bug, follow `/bc-lean:fix`'s rule:
   regression test first, and trace every path into the changed code.
-- Update the app's README or reference doc if behaviour changed.
+- Update the app's README or reference doc if behaviour changed, and the ticket's as-built record
+  (see `/bc-lean:ship`) if a decision or the way it works changed. The record isn't frozen until
+  the PR merges.
 - Compile app, test app and dependents; zero new warnings. Run the tests if the setup allows,
   otherwise say "written, not executed".
 - Don't commit or push yet.

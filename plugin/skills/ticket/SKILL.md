@@ -9,8 +9,8 @@ description: Take a ticket (e.g. BCD-123) or a plain request to a working, compi
 > (approval gates, task folders, plan files, agent routing). Project facts (the repo's
 > `CLAUDE.md`) and the user's own instructions still apply.
 
-The code is the source of truth. No requirement, plan or scenario files: what was decided goes
-in the code, the tests and, at the end, the PR description.
+The code is the source of truth. No requirement, plan or scenario files before it: what was decided
+goes in the code and the tests, and `/bc-lean:ship` writes the as-built record once the code is final.
 
 ## 1. Understand (minutes, not hours)
 - Read the ticket: description, acceptance criteria, all comments.
