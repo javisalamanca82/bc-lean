@@ -39,9 +39,16 @@ description: Prepare and open (or update) the pull request for the current AL br
 5. **Verification before push.** Show the user exactly what will leave the machine: the files and
    a diff summary of every commit not yet on the remote (`git log @{u}..` / `git diff --stat`),
    the commit message(s), the as-built record (link to the file, its decisions quoted), the PR title
-   and body, and the steps that will follow (push, PR, Jira, reviewer). **Stop and wait for the user to verify.** Their earlier "ship it" or "commit and
-   push" is not this verification; a reply that only answers a question is not either.
+   and body, and the steps that will follow (push, PR, Jira, reviewer). For a large or risky change
+   (`${CLAUDE_SKILL_DIR}/../../rules/al.md`) that no second reader has seen, and only when the repo
+   has a PR bot, offer here: **draft for the bot first**, or a normal PR. Never a draft by default.
+   **Stop and wait for the user to verify.** Their earlier "ship it" or "commit and push" is not this
+   verification; a reply that only answers a question is not either.
 6. Only after the user verifies: push, `gh pr create` (or `gh pr edit` for an existing PR). Then
    run the project's post-PR steps (e.g. a reviewer-assignment skill; Jira transition only if the
    user approved it in the same verification).
+   **Draft for the bot:** `gh pr create --draft`, then request the bot as reviewer (Moxly:
+   `gh pr edit <n> --add-reviewer moxly`; it doesn't pick up drafts by itself). No colleague, no
+   Jira move yet. Next: `/bc-lean:respond <n>` once it has reviewed, which ends with marking the PR
+   ready and running the post-PR steps.
 7. Report the PR link.

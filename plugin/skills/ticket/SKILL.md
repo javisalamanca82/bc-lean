@@ -90,4 +90,10 @@ Fix what you find. Don't spawn a reviewer army.
 ## 6. Hand back
 A short summary: what changed and why, the paths traced in 1b and how each is handled, anything
 that changed from the understanding confirmed in 1c and why, defaults you chose, each test with its red and green result (or "owed"),
-anything left for UAT. Offer `/bc-lean:ship`. Do not commit or push unless asked.
+anything left for UAT. Then the next step, judged on the final diff:
+- **Large or risky** (defined in `${CLAUDE_SKILL_DIR}/../../rules/al.md`): name the reason in one line ("it changes posting
+  and an API page") and propose a second reader, one of: `/bc-lean:review` (the code stays on this
+  machine), or `/bc-lean:ship` as a draft so the PR bot reads it before colleagues do. The user decides.
+- Otherwise: offer `/bc-lean:ship`.
+
+Do not commit or push unless asked.

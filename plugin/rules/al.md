@@ -45,6 +45,11 @@ triggers that run later such as apply, settlement or re-export), not only the on
 describes; every status a record can be in; non-unique keys; preview posting and suppressed
 commits; re-runs and retries (idempotent?); empty and very large sets.
 
+## Large or risky changes (worth an independent review)
+- **Large:** more than ~15 files, or several apps.
+- **Risky:** posting or amounts, API pages, permissions, cross-company, async or job queue, data
+  migration or upgrade code, a shared base app others depend on.
+
 ## Comments
 Only for load-bearing or non-obvious logic, 1–3 lines, why not what.
 

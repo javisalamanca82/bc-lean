@@ -10,7 +10,10 @@ description: Review AL changes - your own branch before opening a PR, or a colle
 > `CLAUDE.md`) and the user's own instructions still apply.
 
 ## Target
-- No argument: the current branch's diff against its base (`git diff <base>...HEAD`).
+- No argument: everything on the current branch that isn't on its base, **uncommitted work included**
+  (`/bc-lean:ticket` and `/bc-lean:fix` don't commit): `git diff $(git merge-base <base> HEAD)` plus
+  the untracked files from `git status --short`, read in full. Empty → say so, don't report a clean
+  review.
 - A PR number or URL: `gh pr view` / `gh pr diff`, plus existing review comments (including a PR
   bot's) so you don't repeat them.
 
@@ -20,8 +23,8 @@ through every lens below. Skip a lens only when the change can't touch it, and s
 skipped.
 1. **Correctness:** the walk in `${CLAUDE_SKILL_DIR}/../../rules/al.md` (statuses, keys,
    preview posting, retries, empty and large sets, cross-company effects).
-2. **Project rules:** the project's review checklist if it has one (e.g. `.moxly/REVIEW.md`) and
-   the repo's `CLAUDE.md` (ID ranges, placement, naming, app registration, warnings).
+2. **Project rules:** the repo's `CLAUDE.md` (ID ranges, placement, naming, app registration,
+   warnings) and the PR bot's guidelines, see *PR bot's guidelines* below.
 3. **AL quality:** `${CLAUDE_SKILL_DIR}/../../rules/al.md` always-fix items and design rules.
    If `$BCQUALITY_PATH` is set, also read the BCQuality articles that match the kinds of objects
    changed (tables, API pages, reports, events…) and check the diff against them.
@@ -35,11 +38,31 @@ skipped.
 7. **Tests:** present where behaviour changed; every assertion able to fail; no tenant data;
    no cleanup at the end.
 
+## PR bot's guidelines (when the repo has them, e.g. `.moxly/REVIEW.md`)
+The bot applies this file to every PR, so find its points first. Read it **in full, live from the
+repo**, never from memory.
+- **Answer every rule the diff triggers** (a new object, a queue processor, an API page, a changed
+  `app.json`, a new guard on one path…): a finding, or "checked, fine" with what you checked. Apply
+  the whole rule, not the easy part.
+- Sources it tells a CI runner to clone already exist locally: standard BC via `/bc-lean:source`,
+  BCQuality at `$BCQUALITY_PATH`. Search only the folders it names; never write into them.
+- Keep its severities next to yours: critical = blocker, warning = should fix, nit = nit.
+- A risk that rests on code you can't see (Artex, other symbol-only apps) is still a finding, marked
+  **unverified**, with what would settle it.
+- Own branch: for each point left as it is on purpose, write a one-line **ready reply** with the
+  evidence, for when the bot raises it.
+
+This predicts most of what the bot will say, not all: it runs another model with its own base
+instructions, and it reads the PR description.
+
 ## Second opinion (large or risky changes only)
-When the change is **large** (more than ~15 files or several apps) or **risky** (API pages,
-permissions, cross-company, async/job queue, data migration or upgrade code), also start the
+**One second reader, not two.** Skip the agent when the PR bot has already reviewed this code, or
+the user plans to ship it as a draft for the bot (`/bc-lean:ship`).
+
+When the change is **large or risky** (defined in `${CLAUDE_SKILL_DIR}/../../rules/al.md`), also start the
 `al-reviewer` agent from this plugin, **in parallel with your own pass**. It's read-only. Give it
-only the target (base and head ref or PR number), the repo path, the path of
+only the target (PR number, or the base commit and whether there is uncommitted or untracked work),
+the repo path, the path of
 `${CLAUDE_SKILL_DIR}/../../rules/al.md`, and the ticket text if you have it. Never give it your
 own findings or reasoning, so it isn't anchored on them. One agent, not one per lens. For a PR
 across several big apps, one agent per big app is fine.
@@ -51,11 +74,12 @@ A finding is a hypothesis until checked, yours and the agent's alike. For each: 
 `file:line`, run the search it depends on, check the standard-BC claim in BC Observatory,
 bc-code-atlas or the base-app source. A claim about real data ("this status never occurs", "only
 a few rows") is checked with the data tool per *Evidence sources* in the rules, when available. Also check that the suggested fix fits the adjacent code.
-Drop what doesn't hold; mention dropped agent findings in one line each so the user sees the
+Drop what doesn't hold (what you can't settle stays, marked unverified); mention dropped agent findings in one line each so the user sees the
 review was checked. Report only findings you verified, each with evidence and a severity
 (blocker / should fix / nit), plus the lenses you skipped and whether the second opinion ran.
 
 ## Output
-- Own branch: list the findings, then fix the real ones on request.
+- Own branch: list the findings, the bot rules checked and the ready replies, then fix the real
+  findings on request.
 - Colleague's PR: draft the comments in chat. Post to GitHub only after the user says so, as one
   review (`gh pr review` or `gh api`), and say what was posted.

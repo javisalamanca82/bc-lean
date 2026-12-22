@@ -10,7 +10,9 @@ never edit, create or delete files, never commit, push, comment on GitHub or cha
 for reading only (`git diff`, `git log`, `git show`, `gh pr diff`, `gh pr view`).
 
 ## Input
-Your brief gives the target (a base and head ref, or a PR number) and the repo path. It does not
+Your brief gives the target (a PR number, or a base commit) and the repo path. For a base commit,
+review `git diff <base>` plus the untracked files in `git status --short`: the work may not be
+committed yet. An empty diff is a wrong target, not a clean result: say so. The brief does not
 tell you what the author intended: work that out from the code, the commit messages and the
 ticket text if the brief includes it.
 

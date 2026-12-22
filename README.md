@@ -30,7 +30,7 @@ Check every change to this plugin against these:
 |---|---|
 | `/bc-lean:ticket` | Ticket + refinement meetings → "here is what I understood" (you confirm) → working, compiled, tested change |
 | `/bc-lean:fix` | Bug → regression test → fix |
-| `/bc-lean:review` | Own branch or a colleague's PR, every finding verified |
+| `/bc-lean:review` | Own branch (uncommitted work included) or a colleague's PR, every finding verified, the PR bot's guidelines checked rule by rule |
 | `/bc-lean:ship` | Ready checks, one-page as-built record, short PR description, push + PR after go-ahead |
 | `/bc-lean:respond` | Review comments on your PR: verify each, fix, draft replies; push once, reply and resolve after OK |
 | `/bc-lean:docs` | Confluence page with BC screenshots and diagrams, identifiers checked, published after OK |
@@ -40,6 +40,8 @@ Check every change to this plugin against these:
 
 One agent: `al-reviewer`, a read-only second opinion that `review` starts only for large or
 risky changes. It gets the diff, never the session's reasoning.
+Instead of it, `ship` can open the PR as a draft so the PR bot (Moxly) is the second reader: one or
+the other, never both.
 
 Other files: `plugin/rules/al.md` (the AL quality bar), `plugin/hooks/` (compile at turn end,
 outbound gate), `plugin/.mcp.json` (BC Observatory, bc-code-atlas, al-mcp-server).
