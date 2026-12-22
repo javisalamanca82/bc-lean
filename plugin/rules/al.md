@@ -53,10 +53,21 @@ Only for load-bearing or non-obvious logic, 1–3 lines, why not what.
 - `// [SCENARIO]` line opens every test; `Initialize()` first; names read
   `<Scenario>_<ExpectedOutcome>`.
 - Initialize at the start, never clean up at the end. Counts are relative, never absolute.
-- Every assertion must be able to fail: check it goes red without the change. Assert the
-  specific value. Expected error text comes from the production `Label`.
-- One test codeunit per feature plus a library; split only for a different setup style.
+- **No test counts until it has been seen failing** for the right reason (the missing behaviour,
+  not a setup error), then passing with the change. Either write it first and run it, or build
+  first and run it once with the change switched off. Not done yet → report it as owed.
+- Assert the specific value, on output production code produced, never on the test's own copy of
+  production logic. Expected error text comes from the production `Label`.
+- Assertion messages are full sentences stating the rule: on a red build they are all you get.
+- One test codeunit per feature plus a library; split only for a different setup style. Handlers
+  (`[ConfirmHandler]`, …) stay in the test codeunit, general helpers go in the library.
+- Entry point unreachable from a test → test the codeunit that decides, comment why, and list the
+  rest as a UAT step.
+- Fixtures are packaged resources (`resourceFolders`), scrubbed of real names, accounts and
+  amounts, with structure and formats exactly as the source sends them.
 - Reuse `Library - Sales`, `Library - ERM`, `Library - Utility`. Never nest `Codeunit.Run`
   (tests already run under one).
+- A new test folder must be registered where CI looks (AL-Go: `testFolders` in
+  `.AL-Go/settings.json`), or CI runs nothing and still reports green.
 - A test is "written, not executed" until a real run (container results file or CI) says
   otherwise. Never claim a suite passed without one.

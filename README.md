@@ -14,6 +14,15 @@ with as little process as possible.
   each repo's own `CLAUDE.md`.
 - **One hard gate:** nothing leaves the machine (push, PR, GitHub comment, Jira, Slack) without an
   explicit go-ahead, enforced by a hook.
+- **No test counts until it has been seen failing.**
+
+## Limits (what keeps it lean)
+Check every change to this plugin against these:
+1. **No files before code.** A step that wants to write a plan, spec or scenario document doesn't
+   belong here. Tests are code, so they do.
+2. **One stop before building, one before pushing.** A new stop has to replace an existing one.
+3. **Every new step answers a real failure.** Name it in the commit message (path tracing: BCD-883;
+   tests seen failing: PR #471).
 
 ## Skills
 | Skill | What |

@@ -38,6 +38,14 @@ Before any branch or code, show the user (in chat, ~8–12 lines, no file):
   (paths from 1b).
 - **Conflicts between sources** (ticket vs. AC vs. meeting vs. code), each with both sides and
   which one you'll follow.
+- **Tests**, one line on the approach and one on where they'll run:
+  - *Test first* when the business rule is clear (posting, amounts, statuses): one test per
+    acceptance criterion.
+  - *Build first, then prove* when the design is still open: run the tests once with the change
+    switched off.
+  - *No automated test* for layouts, captions or setup data: name the UAT step instead.
+  - Where: the result of `/bc-lean:test`'s container check (read-only). If running them would
+    replace another build, give the options here so the user decides now, not mid-build.
 - **Defaults you'd choose** and **open questions**.
 
 **Wait for the user** to confirm or correct it. Apply their corrections and show the changed lines
@@ -56,11 +64,20 @@ unless the user is already on one for this ticket.
   let the user pick. Then continue on the chosen one and delete the rest.
 
 ## 4. Build
-- Write the change. Check object IDs are free across the whole repo before using them.
-- For behaviour changes, write the tests alongside the code (rules in `${CLAUDE_SKILL_DIR}/../../rules/al.md`).
+Check object IDs are free across the whole repo before using them. Follow the test approach
+confirmed in 1c (test rules in `${CLAUDE_SKILL_DIR}/../../rules/al.md`):
+- **Test first:** write the acceptance tests, plus only the empty objects or procedures they need
+  to compile. Run them (`/bc-lean:test`, red run) and check each fails for the right reason. Then
+  write the change and run them green.
+- **Build first, then prove:** write the change and its tests, run them green, then switch the
+  change off, run them red, and restore it. Check `git diff` is the same as before.
+- A test that passes without the change pins nothing: rewrite or delete it.
+- Can't run them (no container, or the user chose CI)? Carry on, and report every test as "written,
+  not executed, red run owed".
+
+Then, in every case:
 - Compile the app, its test app, and dependents if a shared base app changed. Fix until clean,
   zero new warnings.
-- Run the tests if the user's setup allows it (`/bc-lean:test`); otherwise say "written, not executed".
 - If behaviour, setup or a user-visible flow changed, update the app's own docs (its `README.md`
   or reference doc) in the same change. Docs describe the code as it now is; no new doc files
   unless the app has none. Confluence pages only via `/bc-lean:docs`, when the user asks.
@@ -72,5 +89,5 @@ Fix what you find. Don't spawn a reviewer army.
 
 ## 6. Hand back
 A short summary: what changed and why, the paths traced in 1b and how each is handled, anything
-that changed from the understanding confirmed in 1c and why, defaults you chose, what is tested and whether it ran,
+that changed from the understanding confirmed in 1c and why, defaults you chose, each test with its red and green result (or "owed"),
 anything left for UAT. Offer `/bc-lean:ship`. Do not commit or push unless asked.
