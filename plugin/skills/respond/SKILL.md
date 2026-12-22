@@ -1,6 +1,6 @@
 ---
 name: respond
-description: Address the review comments on your own AL pull request - check every unresolved thread against the code, fix what holds, draft replies for the rest, then push once, reply and resolve after an explicit OK. Use for "address the PR comments", "fix the review feedback on PR 123", "respond to the reviewers".
+description: Address the review comments on your own AL pull request - check every unresolved thread against the code, fix what holds, draft replies for the rest, then commit locally, show what will go out, and push once, reply and resolve only after the user verifies it. Use for "address the PR comments", "fix the review feedback on PR 123", "respond to the reviewers".
 ---
 
 # /respond — handle review comments on your PR
@@ -37,8 +37,14 @@ it depends on, check standard-BC claims (see *Evidence sources* in
 `# | reviewer | file:line | comment (short) | verdict | change made / reply draft`, then the diff
 summary. Wait for an explicit OK; the user may change verdicts or replies.
 
-## 5. On the OK
-1. Commit (message lists the threads addressed) and push **once**.
+## 5. Verification before push
+Commit locally (message lists the threads addressed). Then show what will leave the machine: the
+files and diff summary of the commit(s) not yet on the remote, the commit message, every reply
+exactly as it will be posted, and which threads will be resolved. **Stop and wait for the user to
+verify.** The OK in step 4 is not this verification.
+
+## 6. After the user verifies
+1. Push **once**.
 2. Post each reply in its own thread (`gh api` on the review comment's replies endpoint).
 3. Resolve the threads that were fixed (`resolveReviewThread`); leave disagreements and questions
    open for the reviewer.

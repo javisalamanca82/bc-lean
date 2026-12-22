@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Prepare and open (or update) the pull request for the current AL branch - ready checks, a short description written from the diff, then commit, push and gh pr create only after an explicit go-ahead. Use for "open the PR", "ship it", "update the PR description".
+description: Prepare and open (or update) the pull request for the current AL branch - ready checks, a short description written from the diff, commit locally, show what will go out, then push and gh pr create only after the user verifies it. Use for "open the PR", "ship it", "update the PR description".
 ---
 
 # /ship — branch to pull request
@@ -17,9 +17,13 @@ description: Prepare and open (or update) the pull request for the current AL br
 2. **Description from the diff**, ~10–15 lines, in the project's format (e.g. title
    `BCD-123: <summary>`, body opening `## BCD-123: <title>`): problem, fix, tests (ran or not),
    UAT steps. No essay.
-3. **Show the user** the title, body, and what will happen (commit message, push, PR, any Jira or
-   reviewer step the project uses). Wait for an explicit go-ahead.
-4. On go-ahead: commit, push, `gh pr create` (or `gh pr edit` for an existing PR). Then run the
-   project's post-PR steps (e.g. a reviewer-assignment skill; Jira transition only if the user
-   approved it in the same go-ahead).
-5. Report the PR link.
+3. **Commit locally** (if the user asked to commit), nothing pushed yet.
+4. **Verification before push.** Show the user exactly what will leave the machine: the files and
+   a diff summary of every commit not yet on the remote (`git log @{u}..` / `git diff --stat`),
+   the commit message(s), the PR title and body, and the steps that will follow (push, PR, Jira,
+   reviewer). **Stop and wait for the user to verify.** Their earlier "ship it" or "commit and
+   push" is not this verification; a reply that only answers a question is not either.
+5. Only after the user verifies: push, `gh pr create` (or `gh pr edit` for an existing PR). Then
+   run the project's post-PR steps (e.g. a reviewer-assignment skill; Jira transition only if the
+   user approved it in the same verification).
+6. Report the PR link.
