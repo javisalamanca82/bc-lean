@@ -12,6 +12,9 @@ SHELL_PATTERNS = [
     (r"\bgh\s+pr\s+(create|merge|review|comment|edit|close|ready)\b", "a GitHub PR change"),
     (r"\bgh\s+issue\s+(create|comment|edit|close)\b", "a GitHub issue change"),
     (r"\bgh\s+api\b.*(-X|--method)\s*(POST|PATCH|PUT|DELETE)", "a GitHub API write"),
+    # gh api switches to POST by itself when fields or input are given; GraphQL writes are mutations
+    (r"\bgh\s+api\b(?!\s+graphql).*\s(-f|-F|--field|--raw-field|--input)\b", "a GitHub API write"),
+    (r"\bgh\s+api\s+graphql\b.*\bmutation\b", "a GitHub API write"),
     (r"\bacli\s+jira\b.*\b(transition|edit|create|comment|assign|delete)\b", "a Jira change"),
 ]
 MCP_WRITE = re.compile(

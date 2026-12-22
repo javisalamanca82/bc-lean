@@ -22,6 +22,8 @@ with as little process as possible.
 | `/bc-lean:fix` | Bug → regression test → fix |
 | `/bc-lean:review` | Own branch or a colleague's PR, every finding verified |
 | `/bc-lean:ship` | Ready checks, short PR description, push + PR after go-ahead |
+| `/bc-lean:respond` | Review comments on your PR: verify each, fix, draft replies; push once, reply and resolve after OK |
+| `/bc-lean:docs` | Confluence page with BC screenshots and diagrams, identifiers checked, published after OK |
 | `/bc-lean:compile`, `test`, `symbols` | Compile, run container tests, fill `.alpackages` |
 
 One agent: `al-reviewer`, a read-only second opinion that `review` starts only for large or
@@ -51,6 +53,7 @@ Both plugins can be enabled at the same time, and neither references the other:
 | fix | `fix` |
 | al-review, pre-review, pr-review, review-checklists | `review` |
 | open-pr | `ship` |
+| document (Confluence mode); PR-comment handling (was manual) | `docs`; `respond` |
 | compile, run-tests, al-symbols | `compile`, `test`, `symbols` |
 | rules (7 + 3 files), context digests | `rules/al.md` + the repo's `CLAUDE.md` |
 

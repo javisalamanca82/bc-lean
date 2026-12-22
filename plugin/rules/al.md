@@ -27,6 +27,17 @@ live in the repository's own `CLAUDE.md`: that file wins over this one.
   reads). Async workers never re-raise; they report failure in a status table.
 - Errors carry identifiers (document no., line no.). Never swallow an error.
 
+## Evidence sources (use the ones available in the session)
+- **Standard BC behaviour, objects, events:** BC Observatory first, then bc-code-atlas or the
+  base-app source (the source has the final word). Never from memory.
+- **Telemetry** (bugs, slowness, "why did X fail", job queue, integrations): the BC telemetry
+  tools/skill, in their order (event catalog → knowledge → field samples → KQL). Read-only;
+  test environment by default, production only when the user asks or the bug is production-only.
+- **Real data shapes** (which values, statuses, setups exist; sizing a migration; realistic test
+  fixtures): a read-only data tool such as Conduit. Test environment by default, production only
+  when the user asks. Aggregates and counts only, no personal data; fixtures stay synthetic.
+- Say which source a fact came from. If a source is down, say so and use the next one.
+
 ## Correctness walk (do it before calling code done)
 Every path that reaches the changed code (callers, event subscribers, job queue, API, and
 triggers that run later such as apply, settlement or re-export), not only the one the ticket

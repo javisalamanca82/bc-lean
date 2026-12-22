@@ -49,7 +49,8 @@ Merge its findings with yours. Keep one entry for duplicates, noting both source
 ## Verify every finding
 A finding is a hypothesis until checked, yours and the agent's alike. For each: open the code at
 `file:line`, run the search it depends on, check the standard-BC claim in BC Observatory,
-bc-code-atlas or the base-app source. Also check that the suggested fix fits the adjacent code.
+bc-code-atlas or the base-app source. A claim about real data ("this status never occurs", "only
+a few rows") is checked with the data tool per *Evidence sources* in the rules, when available. Also check that the suggested fix fits the adjacent code.
 Drop what doesn't hold; mention dropped agent findings in one line each so the user sees the
 review was checked. Report only findings you verified, each with evidence and a severity
 (blocker / should fix / nit), plus the lenses you skipped and whether the second opinion ran.

@@ -16,6 +16,8 @@ in the code, the tests and, at the end, the PR description.
 - Read the ticket: description, acceptance criteria, comments. Refinement notes if the project
   has a skill for them. Acceptance criteria win over everything else.
 - Read the code it touches. Read the repo's `CLAUDE.md` and `${CLAUDE_SKILL_DIR}/../../rules/al.md`.
+- Use the rules' *Evidence sources* where the ticket depends on them: standard-BC behaviour,
+  real data shapes (existing values, statuses, volumes), telemetry for anything that fails today.
 - Ask the user only what blocks you (a contradiction, a missing business rule). Everything else:
   pick the sensible default and say which in the final summary.
 
@@ -45,6 +47,9 @@ unless the user is already on one for this ticket.
 - Compile the app, its test app, and dependents if a shared base app changed. Fix until clean,
   zero new warnings.
 - Run the tests if the user's setup allows it (`/bc-lean:test`); otherwise say "written, not executed".
+- If behaviour, setup or a user-visible flow changed, update the app's own docs (its `README.md`
+  or reference doc) in the same change. Docs describe the code as it now is; no new doc files
+  unless the app has none. Confluence pages only via `/bc-lean:docs`, when the user asks.
 
 ## 5. Self-review (one pass, in this session)
 Read the full diff against the base branch as a reviewer would: `${CLAUDE_SKILL_DIR}/../../rules/al.md` always-fix items,
