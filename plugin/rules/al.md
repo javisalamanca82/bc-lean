@@ -29,7 +29,8 @@ live in the repository's own `CLAUDE.md`: that file wins over this one.
 
 ## Evidence sources (use the ones available in the session)
 - **Standard BC behaviour, objects, events:** BC Observatory first, then bc-code-atlas or the
-  base-app source (the source has the final word). Never from memory.
+  local base-app source via `/bc-lean:source` (the source has the final word; it is also the
+  fallback when Atlas is down). Never from memory.
 - **Telemetry** (bugs, slowness, "why did X fail", job queue, integrations): the BC telemetry
   tools/skill, in their order (event catalog → knowledge → field samples → KQL). Read-only;
   test environment by default, production only when the user asks or the bug is production-only.
