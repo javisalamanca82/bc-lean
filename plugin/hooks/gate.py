@@ -1,7 +1,7 @@
 """PreToolUse gate: force a permission prompt before anything leaves the machine.
 
 Covers git push, PR create/merge/review/comment, GitHub API writes, Jira changes through acli,
-and Jira/Slack MCP write tools. Everything else passes through untouched.
+and Jira/Confluence/Slack MCP write tools. Everything else passes through untouched.
 """
 import json
 import re
@@ -19,7 +19,7 @@ SHELL_PATTERNS = [
 ]
 MCP_WRITE = re.compile(
     r"(transitionJiraIssue|editJiraIssue|createJiraIssue|addOrEditJiraIssueComment|"
-    r"executeWrite|executeDestructive|slack_send_message|slack_schedule_message)$"
+    r"createConfluenceContent|updateConfluenceContent|executeWrite|executeDestructive|slack_send_message|slack_schedule_message)$"
 )
 
 

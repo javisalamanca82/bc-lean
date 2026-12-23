@@ -53,7 +53,8 @@ verify.** The OK in step 4 is not this verification.
 2. Post each reply in its own thread (`gh api` on the review comment's replies endpoint).
 3. Resolve the threads that were fixed (`resolveReviewThread`); leave disagreements and questions
    open for the reviewer.
-4. If the change altered what the PR does, update the PR description.
+4. If the change altered what the PR does, update the PR description. A ticket note or Confluence
+   page from `/bc-lean:ship` that is now wrong: draft the correction and post it after an OK.
 5. **Draft PR waiting for the bot:** if what you pushed changes behaviour, request the bot again and
    stop there. When it has nothing left that needs a change, ask the user to mark the PR ready
    (`gh pr ready`), then run the project's post-PR steps from `/bc-lean:ship` (reviewer, Jira).

@@ -5,8 +5,10 @@ description: Write or update a Confluence page for an AL feature or project, wit
 
 # /docs — Confluence page with images
 
-For big features and projects. Normal tickets keep their docs in the app's `README.md` (see
-`/bc-lean:ticket`); this skill is only for a page people read outside the repo.
+For a page people read outside the repo: big features, or a ticket that changes what users or admins
+do. `/bc-lean:ship` offers it as an option; it also runs alone. Everything else stays in the app's
+`README.md` (see `/bc-lean:ticket`). Coming from `ship`, start from the as-built record and the diff,
+and prefer updating an existing page over a new one.
 
 ## 1. Scope
 Ask only what you can't infer: audience (users, admins/setup, developers), space and parent page,

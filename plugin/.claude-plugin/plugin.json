@@ -1,7 +1,7 @@
 {
   "name": "bc-lean",
   "description": "Lean Business Central AL development. The code is the single source of truth: no plan or spec files, prototypes instead of paper design when the design is open, one main session instead of agent pipelines. Skills: ticket, fix, review, ship, respond, docs, refinement, source, compile, test, symbols. No session-start context: it only acts when a skill is invoked, so it runs alongside other AL plugins without either depending on the other. Hooks compile edited apps at turn end (one compile even if another plugin ships the same hook) and ask before anything leaves the machine.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "author": {
     "name": "Javier Salamanca Quevedo",
     "url": "https://github.com/javisalamanca82/bc-lean"

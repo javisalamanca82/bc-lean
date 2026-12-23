@@ -42,13 +42,21 @@ description: Prepare and open (or update) the pull request for the current AL br
    and body, and the steps that will follow (push, PR, Jira, reviewer). For a large or risky change
    (`${CLAUDE_SKILL_DIR}/../../rules/al.md`) that no second reader has seen, and only when the repo
    has a PR bot, offer here: **draft for the bot first**, or a normal PR. Never a draft by default.
+   Offer the **optional extras** in the same message, each with a one-line view on whether this
+   change needs it; the user picks none, one or both:
+   - **Ticket note:** a comment on the ticket, drafted here in full. 5–8 plain lines for people who
+     don't read code: what was delivered, decisions and differences from the ticket, what to test in
+     UAT, what is not included. Never edit the ticket's description.
+   - **Confluence page:** new or updated, when users or admins do something differently (setup, a new
+     page, a changed flow). Only the choice is made here; the page has its own draft and OK.
    **Stop and wait for the user to verify.** Their earlier "ship it" or "commit and push" is not this
    verification; a reply that only answers a question is not either.
 6. Only after the user verifies: push, `gh pr create` (or `gh pr edit` for an existing PR). Then
    run the project's post-PR steps (e.g. a reviewer-assignment skill; Jira transition only if the
-   user approved it in the same verification).
+   user approved it in the same verification). Post the ticket note if it was picked, with the PR link.
    **Draft for the bot:** `gh pr create --draft`, then request the bot as reviewer (Moxly:
    `gh pr edit <n> --add-reviewer moxly`; it doesn't pick up drafts by itself). No colleague, no
-   Jira move yet. Next: `/bc-lean:respond <n>` once it has reviewed, which ends with marking the PR
+   Jira move and no ticket note yet. Next: `/bc-lean:respond <n>` once it has reviewed, which ends with marking the PR
    ready and running the post-PR steps.
-7. Report the PR link.
+7. Report the PR link. If the Confluence page was picked, go on with `/bc-lean:docs`: draft it now,
+   and suggest publishing once the PR's review is settled, since comments can still change it.
