@@ -31,11 +31,20 @@ If a path changes the design, prefer the fix that is correct on every path. Keep
 final summary (not in a file).
 
 ## 1c. Say back what you understood — then STOP
-Before any branch or code, show the user (in chat, ~8–12 lines, no file):
+Before any branch or code, show the user (in chat, ~8–12 lines, a few more when the design is
+open, no file):
 - **What changes for the user**, in business terms (who does what, what they'll see).
+- **One worked example** when there is a business rule (amounts, dates, statuses, who is included):
+  real-looking values in, expected result out ("invoice 1,000 EUR, credit memo 200 → the customer
+  sees 800"). Pick the case most likely to be misread, not the obvious one. It becomes a test.
 - **In scope / out of scope**, including anything refinement cut, split or deferred.
 - **Approach** in 1–3 lines, and where it differs from the ticket's technical note and why
-  (paths from 1b).
+  (paths from 1b). **Design genuinely open** (two or more real options, cross-company, async, data
+  migration): 2–3 options instead, each with its main pro and con, and your pick. Never invent
+  options to fill the list; if one pattern clearly fits, say which and move on.
+- **Hard to undo**, only if there is any: new tables and keys, field types and lengths, data
+  upgrades, public APIs and events, object or field IDs others will depend on. One line each with
+  what you'd choose, for the user to confirm.
 - **Conflicts between sources** (ticket vs. AC vs. meeting vs. code), each with both sides and
   which one you'll follow.
 - **Tests**, one line on the approach and one on where they'll run:
@@ -57,10 +66,10 @@ Create the branch the project's convention names (e.g. `feature/BCD-123-short-sl
 unless the user is already on one for this ticket.
 
 ## 3. Decide how to build
-- **Design is clear** (an existing pattern fits): just build it.
-- **Design is genuinely open** (two or more real options, cross-company, async, data migration):
-  build 2–3 small prototypes in parallel worktrees (subagents), each the thinnest version that
-  compiles and shows the shape. Compare them in a short table (size, risk, fit with the app) and
+- **Design is clear, or the user picked an option in 1c:** just build it.
+- **Words couldn't settle it** (the user wants to see the options in code, or the choice depends on
+  something only code can show): build 2–3 small prototypes in parallel worktrees (subagents), each
+  the thinnest version that compiles and shows the shape. Compare them in a short table (size, risk, fit with the app) and
   let the user pick. Then continue on the chosen one and delete the rest.
 
 ## 4. Build

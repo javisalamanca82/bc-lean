@@ -7,7 +7,7 @@ with as little process as possible.
 ## Principles
 - **The code is the source of truth.** No requirement, plan or spec files to keep in sync. What was
   built and why is recorded once, at the end, from the final code.
-- **Build, don't argue on paper.** When the design is genuinely open, build 2–3 thin prototypes
+- **Build, don't argue on paper.** When the options can't be settled in a few lines of chat, build 2–3 thin prototypes
   and pick one; otherwise just build.
 - **One session does the work.** Subagents only for parallel prototypes or a second-opinion
   review of large or risky changes.
