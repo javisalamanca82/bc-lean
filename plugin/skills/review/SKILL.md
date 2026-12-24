@@ -15,7 +15,8 @@ description: Review AL changes - your own branch before opening a PR, or a colle
   the untracked files from `git status --short`, read in full. Empty → say so, don't report a clean
   review.
 - A PR number or URL: `gh pr view` / `gh pr diff`, plus existing review comments (including a PR
-  bot's) so you don't repeat them.
+  bot's) so you don't open a second thread for the same point. Verify them like your own findings:
+  each one gets a reply when you agree or disagree (see *Output*).
 
 ## Review (one pass, in this session)
 Read the whole diff and the surrounding code it touches (full procedures, callers). Then go
@@ -82,5 +83,15 @@ review was checked. Report only findings you verified, each with evidence and a 
 - Own branch: list the findings, the bot rules checked and the ready replies, then fix the real
   findings on request. When that is done, offer `/bc-lean:ship`, which asks the PR bot in chat before
   it opens the PR, if the project has that.
-- Colleague's PR: draft the comments in chat. Post to GitHub only after the user says so, as one
-  review (`gh pr review` or `gh api`), and say what was posted.
+- Colleague's PR: draft everything in chat, so one OK covers it all:
+  - **A general review message, always**, also on an approval: what the change gets right, what you
+    checked, and what you still want changed, in a few sentences.
+  - The inline comments for your own findings.
+  - **A reply in the existing thread for every finding of another reviewer you agree with** (the PR
+    bot included, nits too), with any context they missed: other places it applies, evidence, a
+    simpler fix. When you disagree with the finding or its severity, reply with the evidence.
+
+  Post to GitHub only after the user says so, and say what was posted. The general message and the
+  inline comments go in one review (`gh api .../pulls/<n>/reviews`, message in `body`): GitHub
+  refuses to add a message later to a review submitted without one. Thread replies are separate
+  calls (`.../pulls/<n>/comments/<id>/replies`).
