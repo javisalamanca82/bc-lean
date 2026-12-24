@@ -21,7 +21,8 @@ with as little process as possible.
 Check every change to this plugin against these:
 1. **No files before code.** A step that wants to write a plan, spec or scenario document doesn't
    belong here. Tests are code, so they do.
-2. **One stop before building, one before pushing.** A new stop has to replace an existing one.
+2. **One stop before building, one before pushing** (again only if the bot's findings changed what goes
+   out). A new stop has to replace an existing one.
 3. **Every new step answers a real failure.** Name it in the commit message (path tracing: BCD-883;
    tests seen failing: PR #471).
 
@@ -30,8 +31,8 @@ Check every change to this plugin against these:
 |---|---|
 | `/bc-lean:ticket` | Ticket + refinement meetings → "here is what I understood" (you confirm) → working, compiled, tested change |
 | `/bc-lean:fix` | Bug → regression test → fix |
-| `/bc-lean:review` | Own branch (uncommitted work included) or a colleague's PR, every finding verified, the PR bot's guidelines checked rule by rule; optional extra opinion from the bot in chat before the PR |
-| `/bc-lean:ship` | Ready checks, one-page as-built record, short PR description, push + PR after go-ahead; optional ticket note and Confluence page |
+| `/bc-lean:review` | Own branch (uncommitted work included) or a colleague's PR, every finding verified, the PR bot's guidelines checked rule by rule |
+| `/bc-lean:ship` | Ready checks, one-page as-built record, short PR description; after go-ahead push → PR bot in chat → fix → PR; optional ticket note and Confluence page |
 | `/bc-lean:respond` | Review comments on your PR: verify each, fix, draft replies; push once, reply and resolve after OK |
 | `/bc-lean:docs` | Confluence page with BC screenshots and diagrams, identifiers checked, published after OK |
 | `/bc-lean:compile`, `test`, `symbols` | Compile, run container tests, fill `.alpackages` |
@@ -40,9 +41,9 @@ Check every change to this plugin against these:
 
 One agent: `al-reviewer`, a read-only second opinion that `review` starts only for large or
 risky changes. It gets the diff, never the session's reasoning.
-Instead of it, `ship` can open the PR as a draft so the PR bot (Moxly) is the second reader: one or
-the other, never both. The bot's opinion in chat (`review`, optional) is an extra point of view and
-doesn't count as either: in a test on BCD-841 it found none of the 8 issues of the bot's PR review.
+`ship` asks the PR bot (Moxly) in chat before it opens the PR. That is an extra point of view and
+doesn't count as a review: in a test on BCD-841 it found none of the 8 issues of the bot's PR review,
+which still follows on the PR.
 
 Other files: `plugin/rules/al.md` (the AL quality bar), `plugin/hooks/` (compile at turn end,
 outbound gate), `plugin/.mcp.json` (BC Observatory, bc-code-atlas, al-mcp-server).

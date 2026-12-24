@@ -56,8 +56,8 @@ This predicts most of what the bot will say, not all: it runs another model with
 instructions, and it reads the PR description.
 
 ## Second opinion (large or risky changes only)
-**One second reader, not two.** Skip the agent when the PR bot has already reviewed this code, or
-the user plans to ship it as a draft for the bot (`/bc-lean:ship`).
+**One second reader, not two.** Skip the agent when the PR bot has already reviewed this code on a PR.
+The bot's opinion in chat (`/bc-lean:ship`) doesn't count as one.
 
 When the change is **large or risky** (defined in `${CLAUDE_SKILL_DIR}/../../rules/al.md`), also start the
 `al-reviewer` agent from this plugin, **in parallel with your own pass**. It's read-only. Give it
@@ -80,26 +80,7 @@ review was checked. Report only findings you verified, each with evidence and a 
 
 ## Output
 - Own branch: list the findings, the bot rules checked and the ready replies, then fix the real
-  findings on request. When that is done, offer the bot's opinion below, if the project has one.
+  findings on request. When that is done, offer `/bc-lean:ship`, which asks the PR bot in chat before
+  it opens the PR, if the project has that.
 - Colleague's PR: draft the comments in chat. Post to GitHub only after the user says so, as one
   review (`gh pr review` or `gh api`), and say what was posted.
-
-## Extra opinion from the bot in chat (optional, own branch only)
-Only when the repo's `CLAUDE.md` says how to reach the PR bot in chat, and no PR is open yet. Offer
-it in one line at the end; the user picks yes or no. Say if you'd recommend it (large or risky
-change) and never start it yourself. It's another point of view, **not a review**: it doesn't
-replace the bot's review on the PR and doesn't count as the second reader.
-1. **The bot only reads what is on the remote.** Prepare the commit (if there is uncommitted work),
-   the push of the branch and the message, show all three, and wait for one OK that covers them.
-   No PR.
-2. **The message** (one, in a new thread): repo, branch and commit; read-only (no code changes, no
-   push, no branch, no PR); the repo's review guidelines file; the base to compare with; and 2–3
-   questions about the riskiest points of this diff ("can undo change the wrong record?", "what
-   happens to this data after a sandbox copy?") before "anything else you find". Ask for `file:line`,
-   how it fails, and what it did not read. No customer data, no secrets.
-3. **Read the reply.** No answer after ~10 minutes → say so and go on; the user can come back to it.
-4. **Verify each finding** like any other (above). Show: confirmed / not confirmed / unverified, with
-   the evidence, and what the bot didn't read. "No issues found" is not evidence of anything; don't
-   report it as a clean review.
-5. The user picks what to fix. Fix, compile, re-run the tests it touches. One round only, no second
-   message. The fixes stay local; `/bc-lean:ship` pushes them.

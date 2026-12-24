@@ -57,6 +57,6 @@ verify.** The OK in step 4 is not this verification.
    page from `/bc-lean:ship` that is now wrong: draft the correction and post it after an OK.
 5. **Draft PR waiting for the bot:** if what you pushed changes behaviour, request the bot again and
    stop there. When it has nothing left that needs a change, ask the user to mark the PR ready
-   (`gh pr ready`), then run the project's post-PR steps from `/bc-lean:ship` (reviewer, Jira).
+   (`gh pr ready`), then run the project's post-PR steps from `/bc-lean:ship` again (reviewer, Jira).
    After two bot rounds, stop and let the user decide instead of starting a third.
 6. Report: commit, threads resolved, replies posted, anything still open.

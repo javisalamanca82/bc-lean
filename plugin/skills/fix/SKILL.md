@@ -32,5 +32,4 @@ description: Fix an AL bug - reproduce it, write a regression test that fails fo
 6. Re-run the test (and the test app). Self-review the diff once against `${CLAUDE_SKILL_DIR}/../../rules/al.md`.
 7. Summarise: cause, fix, test, whether it ran. If the final diff is large or risky (defined in
    `${CLAUDE_SKILL_DIR}/../../rules/al.md`), name the reason in one line and propose
-   `/bc-lean:review`, or `/bc-lean:ship` as a draft for the PR bot;
-   otherwise offer `/bc-lean:ship`. Do not commit or push unless asked.
+   `/bc-lean:review` before `/bc-lean:ship`; otherwise offer `/bc-lean:ship`. Do not commit or push unless asked.
